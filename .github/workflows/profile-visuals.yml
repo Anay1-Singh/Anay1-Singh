@@ -48,22 +48,21 @@ jobs:
           options: >-
             {"username":"${{ github.repository_owner }}","custom_title":"Most used languages","layout":"compact","langs_count":6,"hide_progress":true,"card_width":400,"bg_color":"0D1117","border_color":"30363D","title_color":"F0F6FC","text_color":"B1BAC4","icon_color":"8EA4B8","border_radius":4,"disable_animations":true}
 
-      - name: Generate contribution snake
+      - name: Read GitHub contribution activity
         uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
           github_user_name: ${{ github.repository_owner }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          outputs: |
-            dist/github-snake.svg?palette=github-light&color_snake=%23503CA8&color_dots=%23E6E5F1,%23D3C9F3,%23A99AE1,%237B65C8,%23503CA8
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=%23D7ED9A&color_dots=%23182039,%23354370,%235966A4,%238A88DF,%23C4B6FF
+          outputs: dist/contributions-source.svg
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Style and validate SVGs
+      - name: Render contribution stars and validate SVGs
         shell: bash
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import re
           import xml.etree.ElementTree as ET
 
           namespace = "http://www.w3.org/2000/svg"
@@ -75,30 +74,64 @@ jobs:
               circle.set("fill", "#8EA4B8")
           tree.write(language_card, encoding="utf-8", xml_declaration=False)
 
-          for filename, background, border in (
-              ("github-snake.svg", "#F6F5FC", "#DAD6EB"),
-              ("github-snake-dark.svg", "#0C1222", "#435175"),
-          ):
-              path = Path("dist") / filename
-              tree = ET.parse(path)
-              root = tree.getroot()
-              x, y, width, height = map(float, root.attrib["viewBox"].split())
-              frame = ET.Element(f"{{{namespace}}}rect", {
-                  "x": str(x + 0.5), "y": str(y + 0.5),
-                  "width": str(width - 1), "height": str(height - 1),
-                  "rx": "13", "fill": background, "stroke": border,
-              })
-              root.insert(0, frame)
-              style = root.find(f"{{{namespace}}}style")
-              style.text += (
-                  "@media(prefers-reduced-motion:reduce){"
-                  ".c,.u,.s{animation:none!important}.s{visibility:hidden}}"
+          source = Path("dist/contributions-source.svg")
+          calendar = ET.parse(source).getroot()
+          style = calendar.findtext(f"{{{namespace}}}style", "")
+          # The pinned generator gives active days an additional class and maps
+          # that class to GitHub's four contribution levels in the stylesheet.
+          levels = dict(re.findall(r"\.c\.(c[0-9a-z]+)\{fill:var\(--c([1-4])\)", style))
+          cells = []
+          for cell in calendar.iter(f"{{{namespace}}}rect"):
+              classes = cell.get("class", "").split()
+              if not classes or classes[0] != "c":
+                  continue
+              x, y = int(cell.attrib["x"]) + 32, int(cell.attrib["y"]) + 50
+              if len(classes) == 1:
+                  cells.append(f'<circle cx="{x}" cy="{y}" r="1.3" fill="#394667"/>')
+                  continue
+              level = int(levels[classes[1]])
+              delay = ((x // 16 + y // 16 * 3) % 19) * .34
+              cells.append(
+                  f'<g transform="translate({x} {y}) scale({.63 + level * .18:.2f})" class="level{level}">'
+                  f'<circle class="glow" r="8" fill="url(#halo)" style="animation-delay:-{delay:.2f}s"/>'
+                  '<path d="M0 -5.1Q.9 -.9 5.1 0Q.9 .9 0 5.1Q-.9 .9 -5.1 0Q-.9 -.9 0 -5.1Z"/>'
+                  '</g>'
               )
-              tree.write(path, encoding="utf-8", xml_declaration=False)
+          if len(cells) < 350:
+              raise ValueError("Could not read a full contribution calendar")
+
+          stars = Path("dist/contribution-stars.svg")
+          stars.write_text(f'''<svg xmlns="{namespace}" width="900" height="202" viewBox="0 0 900 202" role="img" aria-labelledby="title desc">
+            <title id="title">GitHub contributions</title>
+            <desc id="desc">One star for each day with contributions over the last year. The size and color reflect the activity level.</desc>
+            <defs>
+              <linearGradient id="sky" x2="1" y2="1">
+                <stop stop-color="#0A1020"/><stop offset="1" stop-color="#151532"/>
+              </linearGradient>
+              <radialGradient id="halo">
+                <stop stop-color="#FFE7B5" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#896FFF" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <style>
+              .level1 {{fill:#A9B9FF}} .level2 {{fill:#C6B6FF}}
+              .level3 {{fill:#FFE3AE}} .level4 {{fill:#FFF5C9}}
+              .glow {{opacity:.39;animation:shine 6.5s ease-in-out infinite}}
+              @keyframes shine {{0%,100%{{opacity:.30}} 42%{{opacity:.94}}}}
+              @media(prefers-reduced-motion:reduce){{.glow{{animation:none}}}}
+            </style>
+            <rect x=".5" y=".5" width="899" height="201" rx="14" fill="url(#sky)" stroke="#455277"/>
+            <path d="M32 165H868" stroke="#2C3657"/>
+            <text x="32" y="29" fill="#C2CDF3" font-family="Consolas, monospace" font-size="13" letter-spacing="1.8">LAST 12 MONTHS</text>
+            {"".join(cells)}
+            <text x="32" y="186" fill="#ABB7DE" font-family="Arial, sans-serif" font-size="12">One star per day with GitHub contributions</text>
+            <text text-anchor="end" x="868" y="186" fill="#ABB7DE" font-family="Arial, sans-serif" font-size="12">Brighter stars · more activity</text>
+          </svg>''', encoding="utf-8")
+          source.unlink()
 
           for filename in (
               "stats.svg", "top-langs.svg",
-              "github-snake.svg", "github-snake-dark.svg",
+              "contribution-stars.svg",
           ):
               root = ET.parse(Path("dist") / filename).getroot()
               if root.tag != f"{{{namespace}}}svg":
