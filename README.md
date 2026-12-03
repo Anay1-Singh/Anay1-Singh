@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="./assets/profile-banner.svg" alt="Anay Singh — AI engineering, data science, and software development" width="100%" />
+  <img src="./assets/profile-banner-motion.svg" alt="Anay Singh — AI engineering, data science, and software development" width="100%" />
 </h1>
 
 <p align="center">
