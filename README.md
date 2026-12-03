@@ -70,8 +70,8 @@ Helps nonprofit coordinators plan community drives, track volunteer attendance, 
 ## GitHub activity
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Anay1-Singh/Anay1-Singh/output/github-snake-dark.svg" />
-  <img src="https://raw.githubusercontent.com/Anay1-Singh/Anay1-Singh/output/github-snake.svg" alt="A snake traces the days on Anay's public GitHub contribution calendar" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Anay1-Singh/Anay1-Singh/refs/heads/output/github-snake-dark.svg" />
+  <img src="https://raw.githubusercontent.com/Anay1-Singh/Anay1-Singh/refs/heads/output/github-snake.svg" alt="A snake traces the days on Anay's public GitHub contribution calendar" width="100%" />
 </picture>
 
 <details>
