@@ -64,6 +64,13 @@ I'm working toward understanding the full path from raw data to a deployed appli
 
 ## Selected Projects
 
+### Blip
+
+A real-time anomaly and drift monitor for simulated event streams. The full stack runs locally with one Docker Compose command.
+
+**Technologies:** `PyTorch` · `Redis Streams` · `FastAPI` · `React` · `Docker Compose`  
+[Repository](https://github.com/Anay1-Singh/blip) · [46-second demo](https://github.com/Anay1-Singh/blip/blob/main/docs/demo/blip-demo.webm?raw=true)
+
 <!-- Project stacks were not supplied. Replace each technology placeholder with the actual stack. -->
 
 ### Stride
