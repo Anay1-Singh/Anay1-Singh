@@ -1,13 +1,17 @@
 <h1 align="center">
-  <img src="./assets/profile-banner-motion.svg" alt="Anay Singh — AI engineering, data science, and software development" width="100%" />
+  <img src="./assets/orbital-banner.svg" alt="Anay Singh — AI engineering, data science, and software development" width="100%" />
 </h1>
 
 <p align="center">
+  <img align="left" src="./assets/sticker-butcher.svg" alt="Billy Butcher sticker" width="106" height="94" />
+  <img align="right" src="./assets/sticker-homelander.svg" alt="Homelander sticker" width="106" height="94" />
+  <br /><br />
   <a href="https://anay-portfolio-pi.vercel.app/">Portfolio ↗</a> ·
   <a href="#about-me">About me</a> ·
   <a href="#selected-projects">Projects</a> ·
   <a href="#toolkit">Toolkit</a> ·
   <a href="#github-activity">Activity</a>
+  <br /><br />
 </p>
 
 ## About me
@@ -69,10 +73,9 @@ Helps nonprofit coordinators plan community drives, track volunteer attendance, 
 
 ## GitHub activity
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Anay1-Singh/Anay1-Singh/refs/heads/output/github-snake-dark.svg" />
-  <img src="https://raw.githubusercontent.com/Anay1-Singh/Anay1-Singh/refs/heads/output/github-snake.svg" alt="A snake traces the days on Anay's public GitHub contribution calendar" width="100%" />
-</picture>
+<a href="https://github.com/Anay1-Singh#js-contribution-activity-description">
+  <img src="https://raw.githubusercontent.com/Anay1-Singh/Anay1-Singh/refs/heads/output/contribution-stars.svg" alt="Anay's GitHub activity over the last year. Each glowing star represents a day with contributions." width="100%" />
+</a>
 
 <details>
   <summary>GitHub stats and languages</summary>
