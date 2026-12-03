@@ -6,7 +6,8 @@
   <a href="https://anay-portfolio-pi.vercel.app/">Portfolio ↗</a> ·
   <a href="#about-me">About me</a> ·
   <a href="#selected-projects">Projects</a> ·
-  <a href="#toolkit">Toolkit</a>
+  <a href="#toolkit">Toolkit</a> ·
+  <a href="#github-activity">Activity</a>
 </p>
 
 ## About me
@@ -68,17 +69,18 @@ Helps nonprofit coordinators plan community drives, track volunteer attendance, 
 
 ## GitHub activity
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Anay1-Singh/Anay1-Singh/output/github-snake-dark.svg" />
+  <img src="https://raw.githubusercontent.com/Anay1-Singh/Anay1-Singh/output/github-snake.svg" alt="A snake traces the days on Anay's public GitHub contribution calendar" width="100%" />
+</picture>
+
 <details>
-  <summary>GitHub stats, languages, and animated contribution map</summary>
+  <summary>GitHub stats and languages</summary>
   <br />
   <p align="center">
     <img src="https://raw.githubusercontent.com/Anay1-Singh/Anay1-Singh/output/stats.svg" alt="Public GitHub activity" width="400" />
     <img src="https://raw.githubusercontent.com/Anay1-Singh/Anay1-Singh/output/top-langs.svg" alt="Languages used across public repositories by code volume" width="400" />
   </p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Anay1-Singh/Anay1-Singh/output/github-snake-dark.svg" />
-    <img src="https://raw.githubusercontent.com/Anay1-Singh/Anay1-Singh/output/github-snake.svg" alt="An animated snake following Anay's contribution calendar" width="100%" />
-  </picture>
 </details>
 
 ## Connect

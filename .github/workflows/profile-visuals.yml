@@ -54,12 +54,12 @@ jobs:
           github_user_name: ${{ github.repository_owner }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           outputs: |
-            dist/github-snake.svg?color_snake=%23526C82&color_dots=%23EBEDF0,%23CDD2D8,%23A6AEB8,%2376808C,%2348505C
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=%238EA4B8&color_dots=%23161B22,%2330363D,%23484F58,%236E7681,%23B1BAC4
+            dist/github-snake.svg?palette=github-light&color_snake=%23503CA8&color_dots=%23E6E5F1,%23D3C9F3,%23A99AE1,%237B65C8,%23503CA8
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=%23D7ED9A&color_dots=%23182039,%23354370,%235966A4,%238A88DF,%23C4B6FF
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Apply restrained language colors and validate SVGs
+      - name: Style and validate SVGs
         shell: bash
         run: |
           python3 - <<'PY'
@@ -74,6 +74,27 @@ jobs:
           for circle in tree.iter(f"{{{namespace}}}circle"):
               circle.set("fill", "#8EA4B8")
           tree.write(language_card, encoding="utf-8", xml_declaration=False)
+
+          for filename, background, border in (
+              ("github-snake.svg", "#F6F5FC", "#DAD6EB"),
+              ("github-snake-dark.svg", "#0C1222", "#435175"),
+          ):
+              path = Path("dist") / filename
+              tree = ET.parse(path)
+              root = tree.getroot()
+              x, y, width, height = map(float, root.attrib["viewBox"].split())
+              frame = ET.Element(f"{{{namespace}}}rect", {
+                  "x": str(x + 0.5), "y": str(y + 0.5),
+                  "width": str(width - 1), "height": str(height - 1),
+                  "rx": "13", "fill": background, "stroke": border,
+              })
+              root.insert(0, frame)
+              style = root.find(f"{{{namespace}}}style")
+              style.text += (
+                  "@media(prefers-reduced-motion:reduce){"
+                  ".c,.u,.s{animation:none!important}.s{visibility:hidden}}"
+              )
+              tree.write(path, encoding="utf-8", xml_declaration=False)
 
           for filename in (
               "stats.svg", "top-langs.svg",
