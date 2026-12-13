@@ -55,6 +55,7 @@ Helps nonprofit coordinators plan community drives, track volunteer attendance, 
 
 ## Toolkit
 
+![Rust](https://img.shields.io/badge/Rust-18233F?style=flat-square&logo=rust&logoColor=FFB68C)
 ![Python](https://img.shields.io/badge/Python-18233F?style=flat-square&logo=python&logoColor=F7D875)
 ![TypeScript](https://img.shields.io/badge/TypeScript-18233F?style=flat-square&logo=typescript&logoColor=8ECDFF)
 ![JavaScript](https://img.shields.io/badge/JavaScript-18233F?style=flat-square&logo=javascript&logoColor=F7DF1E)
@@ -73,9 +74,11 @@ Helps nonprofit coordinators plan community drives, track volunteer attendance, 
 
 ## GitHub activity
 
-<a href="https://github.com/Anay1-Singh#js-contribution-activity-description">
-  <img src="https://raw.githubusercontent.com/Anay1-Singh/Anay1-Singh/refs/heads/output/contribution-stars.svg" alt="Anay's GitHub activity over the last year. Each glowing star represents a day with contributions." width="100%" />
+<a href="https://anay-portfolio-pi.vercel.app/activity.html">
+  <img src="https://raw.githubusercontent.com/Anay1-Singh/Anay1-Singh/refs/heads/output/contribution-stars.svg?v=twinkle" alt="Anay's GitHub activity over the last year. Each glowing star represents a day with contributions." width="100%" />
 </a>
+
+[Explore the stars](https://anay-portfolio-pi.vercel.app/activity.html) — hover or tap a star to see the date and public commits.
 
 <details>
   <summary>GitHub stats and languages</summary>
