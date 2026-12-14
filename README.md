@@ -1,5 +1,8 @@
 <h1 align="center">
-  <img src="./assets/orbital-banner.svg" alt="Anay Singh — AI engineering, data science, and software development" width="100%" />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/Anay1-Singh/Anay1-Singh/main/assets/sparring-banner.png" />
+    <img src="./assets/sparring-banner.gif" alt="Anay Singh — AI engineering, data science, and software development. Two pixel-art robots spar on a rooftop." width="100%" />
+  </picture>
 </h1>
 
 <p align="center">
