@@ -25,6 +25,13 @@ I'm currently deepening my skills in **machine learning, AI engineering, full-st
 
 ## Selected projects
 
+<a href="https://anay-portfolio-pi.vercel.app/samadhan.html">
+  <img src="./assets/card-samadhan.webp" alt="Samadhan — bilingual civic information for Delhi. View case study." width="100%" />
+</a>
+
+I built Samadhan to help Delhi residents read rent increase letters and compare their details with the published conditions for two assistance schemes. The English and Hindi dashboard saves checks locally and flags sources due for review. Independent legal, benefit, and Hindi reviews are pending.<br />
+[Source](https://github.com/Anay1-Singh/Samadhan) · [Case study](https://anay-portfolio-pi.vercel.app/samadhan.html) · [Standalone dashboard](https://github.com/Anay1-Singh/Samadhan/blob/main/exports/Samadhan-Dashboard.html)
+
 <a href="https://anay-portfolio-pi.vercel.app/blip.html">
   <img src="./assets/card-blip.svg" alt="Blip — real-time anomaly and drift detection. View case study." width="100%" />
 </a>
